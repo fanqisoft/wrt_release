@@ -8,6 +8,7 @@ verify_custom_feed_installed_paths() {
     local required_package_dirs=(
         tcping luci-app-adguardhome luci-app-mosdns luci-app-netwiz v2ray-geodata luci-app-easytier
         luci-app-passwall luci-app-emmc-health luci-app-usteer-plus
+        clashoo luci-app-clashoo
     )
     local missing_package_dirs=()
 
