@@ -17,7 +17,7 @@ disable_netwiz_proxy_wakeup
 cd "$BUILD_DIR"
 printf '%s\n' '#!/bin/sh' 'echo "${0##*/} $1" >>actions' >service
 chmod +x service
-for app in openclash passwall shadowsocksr bypass vssr homeproxy mihomo nikki passwall2 \
+for app in openclash passwall shadowsocksr bypass vssr homeproxy mihomo nikki passwall2 clashoo sing-box \
     mosdns tailscale ddns dockerd mwan3; do
     ln -s ../service "init.d/$app"
 done

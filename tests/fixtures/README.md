@@ -60,5 +60,6 @@ to exercise the default configuration and service startup without a router.
 - `netwiz`: lines 1–4 and 49–78, blob `054d81840ad8217b33456e8affe13194c886d212`.
 - `netwiz_dev`: lines 1–4 and 23–44, blob `d44f6526abdb271b0cccd26b263581a6578feb54`.
 
-These excerpts retain the complete wakeup functions, with whitespace on blank
-lines removed. Run `bash tests/netwiz.sh` to exercise them against isolated services.
+These excerpts retain the complete wakeup functions. The blank line after
+the DNS list in netwiz_dev retains its four upstream spaces for patch matching.
+Run `bash tests/netwiz.sh` to exercise them against isolated services.
