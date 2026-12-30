@@ -51,11 +51,11 @@
 +				echolog "  * SmartDNS 临时配置目录创建失败，PassWall 启动中止！"
 +				return 1
 +			fi
- 			echolog "  - SmartDNS(127.0.0.1#${smartdns_listen_port})，直连 DNS：${SMARTDNS_DIRECT_DNS} -> 分组(direct)"
- 			[ "${SMARTDNS_LOCAL_PORT:-0}" != "0" ] && echolog "  - SmartDNS 直连入口：${LOCAL_DNS} -> 分组(direct)"
+ 			log_i18n 2 "SmartDNS (127.0.0.1#%s), direct DNS: %s -> group (direct)" "${smartdns_listen_port}" "${SMARTDNS_DIRECT_DNS}"
+ 			[ "${SMARTDNS_LOCAL_PORT:-0}" != "0" ] && log_i18n 2 "SmartDNS direct listener: %s -> group (direct)" "${LOCAL_DNS}"
  
 @@ -1306,7 +1333,7 @@
- 				echolog "  * SmartDNS 配置生成失败！"
+ 				log_i18n 2 "Failed to generate the SmartDNS configuration."
  				return 1
  			}
 -			restart_smartdns

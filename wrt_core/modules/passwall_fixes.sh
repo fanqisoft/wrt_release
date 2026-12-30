@@ -7,7 +7,7 @@ apply_passwall_smartdns_patches() {
         "$BASE_PATH/patches/passwall-smartdns-runtime.patch"
         "$BASE_PATH/patches/passwall-smartdns-loop-guard.patch"
     )
-    local patch_file
+    local patch_file patch_output
 
     if [ ! -d "$package_dir" ]; then
         echo "错误：未找到 luci-app-passwall 源码目录：$package_dir" >&2
@@ -19,11 +19,12 @@ apply_passwall_smartdns_patches() {
             echo "错误：未找到 Passwall patch：$patch_file" >&2
             return 1
         fi
-        if ! (cd "$package_dir" && patch --dry-run --batch --fuzz=0 -p1 < "$patch_file" >/dev/null); then
+        if ! patch_output=$(cd "$package_dir" && patch --dry-run --batch --forward --fuzz=0 -p1 < "$patch_file" 2>&1); then
+            printf '%s\n' "$patch_output" >&2
             echo "错误：Passwall patch 无法应用，可能是上游源码已变化：$patch_file" >&2
             return 1
         fi
-        if ! (cd "$package_dir" && patch --batch --fuzz=0 -p1 < "$patch_file" >/dev/null); then
+        if ! (cd "$package_dir" && patch --batch --forward --fuzz=0 -p1 < "$patch_file" >/dev/null); then
             echo "错误：应用 Passwall patch 失败：$patch_file" >&2
             return 1
         fi
